@@ -1,1 +1,533 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4f46e5">
+<meta name="description" content="SchoolHub — Daily study timer, notes, routine, unit converter and tools for students.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>SchoolHub — Student Toolkit</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: rgba(255, 255, 255, 0.9);
+    --solid: #ffffff;
+    --subtle: #f1f5f9;
+    --border: rgba(203, 213, 225, 0.8);
+    --text: #0f172a;
+    --text2: #475569;
+    --muted: #94a3b8;
+    --primary: #4f46e5;
+    --primary2: #7c3aed;
+    --success: #059669;
+    --danger: #dc2626;
+    --warn: #d97706;
+    --shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #070b14;
+    --card: rgba(15, 23, 42, 0.85);
+    --solid: #0f172a;
+    --subtle: #1e293b;
+    --border: rgba(51, 65, 85, 0.8);
+    --text: #f8fafc;
+    --text2: #cbd5e1;
+    --muted: #64748b;
+    --primary: #6366f1;
+    --primary2: #a78bfa;
+    --success: #34d399;
+    --danger: #f87171;
+    --warn: #fbbf24;
+    --shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.5);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 16px 14px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.5;
+  }
+  .app { width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 16px; }
 
+  /* Header */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px; background: var(--card); backdrop-filter: blur(14px);
+    border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    width: 42px; height: 42px; border-radius: 13px;
+    background: linear-gradient(135deg, var(--primary), var(--primary2));
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 18px; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+  }
+  .brand h1 { font-size: 17px; font-weight: 800; }
+  .brand p { font-size: 11px; color: var(--text2); }
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: 11px; border: 1px solid var(--border);
+    background: var(--solid); color: var(--text); cursor: pointer; font-size: 16px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto; padding: 4px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    border: none; background: transparent; color: var(--text2);
+    padding: 9px 14px; border-radius: 10px; font-weight: 700; font-size: 13px;
+    font-family: inherit; cursor: pointer; white-space: nowrap;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3); }
+
+  /* Card */
+  .card {
+    background: var(--card); backdrop-filter: blur(14px);
+    border: 1px solid var(--border); border-radius: 20px; padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+  .card .sub { font-size: 12px; color: var(--text2); margin-bottom: 14px; }
+  .hidden { display: none !important; }
+
+  /* Pomodoro */
+  .timer-wrap { text-align: center; padding: 10px 0 6px; }
+  .timer-display {
+    font-size: 56px; font-weight: 800; letter-spacing: 2px;
+    color: var(--primary); font-variant-numeric: tabular-nums;
+  }
+  .timer-mode { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text2); }
+  .timer-actions { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+  .btn {
+    border: none; border-radius: 12px; padding: 12px 18px; font-size: 14px;
+    font-weight: 700; font-family: inherit; cursor: pointer; transition: all 0.2s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary2)); color: #fff; box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3); }
+  .btn-sec { background: var(--solid); color: var(--text); border: 1px solid var(--border); }
+  .btn-danger { background: rgba(220, 38, 38, 0.12); color: var(--danger); border: 1px solid var(--danger); }
+  .pomo-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+  .stat-box { background: var(--subtle); border-radius: 14px; padding: 12px; text-align: center; }
+  .stat-box b { display: block; font-size: 20px; color: var(--primary); }
+  .stat-box span { font-size: 11px; color: var(--text2); }
+
+  /* Notes */
+  .input-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .input {
+    flex: 1; min-width: 0; padding: 11px 13px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--solid); color: var(--text);
+    font: inherit; font-size: 14px; outline: none;
+  }
+  .input:focus { border-color: var(--primary); }
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .list-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--solid); border: 1px solid var(--border); border-radius: 12px;
+    padding: 11px 13px;
+  }
+  .list-item .text { font-size: 14px; font-weight: 600; flex: 1; word-break: break-word; }
+  .list-item .meta { font-size: 11px; color: var(--muted); }
+  .list-item button {
+    border: none; background: transparent; color: var(--danger); font-size: 16px; cursor: pointer;
+  }
+  .empty { text-align: center; color: var(--muted); font-size: 13px; padding: 16px; background: var(--subtle); border-radius: 12px; }
+
+  /* Routine table */
+  .routine-day { margin-bottom: 10px; }
+  .routine-day h3 { font-size: 13px; color: var(--primary); margin-bottom: 6px; }
+  .routine-row { display: flex; gap: 8px; margin-bottom: 6px; }
+  .routine-row input { flex: 1; min-width: 0; }
+
+  /* Converter */
+  .conv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .conv-result { background: var(--subtle); border-radius: 12px; padding: 14px; font-size: 18px; font-weight: 800; text-align: center; color: var(--primary); }
+
+  /* Random Picker */
+  .picker-result { background: var(--subtle); border-radius: 12px; padding: 18px; text-align: center; font-size: 20px; font-weight: 800; color: var(--primary); margin-top: 12px; min-height: 60px; display: flex; align-items: center; justify-content: center; }
+
+  /* Text tools */
+  .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .tool-btn { background: var(--solid); border: 1px solid var(--border); border-radius: 12px; padding: 11px; font-weight: 600; font-size: 13px; font-family: inherit; color: var(--text); cursor: pointer; }
+  .tool-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #0f172a; color: #f8fafc; padding: 10px 18px; border-radius: 12px;
+    font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 999;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  [data-theme="dark"] .toast { background: #f8fafc; color: #0f172a; }
+
+  @media(max-width: 480px) {
+    .timer-display { font-size: 46px; }
+    .conv-row, .pomo-stats { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🎓</div>
+      <div>
+        <h1>SchoolHub</h1>
+        <p>তোমার পড়াশোনার সব টুল এক জায়গায়</p>
+      </div>
+    </div>
+    <button class="icon-btn" id="themeBtn" title="Theme" aria-label="Switch theme">🌙</button>
+  </header>
+
+  <!-- Tabs -->
+  <nav class="tabs" aria-label="Tools">
+    <button class="tab-btn active" data-tab="pomo">⏱️ টাইমার</button>
+    <button class="tab-btn" data-tab="notes">📝 নোট</button>
+    <button class="tab-btn" data-tab="routine">📅 রুটিন</button>
+    <button class="tab-btn" data-tab="conv">🧮 কনভার্টার</button>
+    <button class="tab-btn" data-tab="picker">🎲 পিকার</button>
+    <button class="tab-btn" data-tab="text">📋 টেক্সট</button>
+  </nav>
+
+  <!-- POMODORO -->
+  <section class="card" id="tab-pomo">
+    <h2>⏱️ পোমোডোরো টাইমার</h2>
+    <div class="sub">২৫ মিনিট পড়া, ৫ মিনিট বিশ্রাম। মনোযোগ বাড়ানোর সেরা উপায়।</div>
+    <div class="timer-wrap">
+      <div class="timer-mode" id="timerMode">পড়ার সময়</div>
+      <div class="timer-display" id="timerDisplay">25:00</div>
+    </div>
+    <div class="timer-actions">
+      <button class="btn btn-primary" id="startBtn">▶ শুরু</button>
+      <button class="btn btn-sec" id="resetBtn">↻ রিসেট</button>
+      <button class="btn btn-sec" id="skipBtn">⏭ স্কিপ</button>
+    </div>
+    <div class="pomo-stats">
+      <div class="stat-box"><b id="sessionsToday">0</b><span>আজকের সেশন</span></div>
+      <div class="stat-box"><b id="focusMinutes">0</b><span>মোট পড়ার মিনিট</span></div>
+    </div>
+  </section>
+
+  <!-- NOTES / TODO -->
+  <section class="card hidden" id="tab-notes">
+    <h2>📝 নোট ও হোমওয়ার্ক</h2>
+    <div class="sub">ক্লাসের নোট, অ্যাসাইনমেন্ট, পড়ার টার্গেট লিখে রাখো।</div>
+    <div class="input-row">
+      <input class="input" id="noteInput" placeholder="নতুন কাজ বা নোট লিখো..." maxlength="200">
+      <button class="btn btn-primary" id="addNoteBtn">যোগ</button>
+    </div>
+    <div class="list" id="notesList"></div>
+  </section>
+
+  <!-- ROUTINE -->
+  <section class="card hidden" id="tab-routine">
+    <h2>📅 ক্লাস রুটিন</h2>
+    <div class="sub">প্রতিদিনের ক্লাস ও পড়ার রুটিন সেভ করে রাখো।</div>
+    <div id="routineContainer"></div>
+  </section>
+
+  <!-- CONVERTER -->
+  <section class="card hidden" id="tab-conv">
+    <h2>🧮 ইউনিট কনভার্টার</h2>
+    <div class="sub">দৈর্ঘ্য, ওজন, তাপমাত্রা ও সময় রূপান্তর করো।</div>
+    <div class="conv-row">
+      <select class="input" id="convType">
+        <option value="length">দৈর্ঘ্য (m, km, ft)</option>
+        <option value="weight">ওজন (g, kg, lb)</option>
+        <option value="temp">তাপমাত্রা (°C, °F, K)</option>
+        <option value="time">সময় (s, min, hour)</option>
+      </select>
+      <select class="input" id="convFrom"></select>
+    </div>
+    <div class="input-row">
+      <input class="input" id="convValue" type="number" placeholder="মান লিখো..." inputmode="decimal">
+      <select class="input" id="convTo"></select>
+    </div>
+    <div class="conv-result" id="convResult">—</div>
+  </section>
+
+  <!-- RANDOM PICKER -->
+  <section class="card hidden" id="tab-picker">
+    <h2>🎲 র‍্যান্ডম পিকার</h2>
+    <div class="sub">ক্লাসে কাকে প্রশ্ন করা হবে, বা গ্রুপ বানানোর জন্য।</div>
+    <div class="input-row">
+      <input class="input" id="pickerInput" placeholder="নাম লিখে কমা (,) দিয়ে আলাদা করো...">
+      <button class="btn btn-primary" id="pickBtn">বাছাই</button>
+    </div>
+    <div class="picker-result" id="pickerResult">এখানে নাম দেখাবে</div>
+  </section>
+
+  <!-- TEXT TOOLS -->
+  <section class="card hidden" id="tab-text">
+    <h2>📋 টেক্সট টুল</h2>
+    <div class="sub">অ্যাসাইনমেন্টের জন্য দ্রুত টেক্সট রূপান্তর।</div>
+    <textarea class="input" id="textArea" rows="5" placeholder="টেক্সট এখানে পেস্ট করো..."></textarea>
+    <div class="tool-grid">
+      <button class="tool-btn" id="upperBtn">🔠 বড় হাতের</button>
+      <button class="tool-btn" id="lowerBtn">🔡 ছোট হাতের</button>
+      <button class="tool-btn" id="wordCountBtn">🔢 শব্দ গণনা</button>
+      <button class="tool-btn" id="clearTextBtn">✕ মুছে ফেলো</button>
+    </div>
+    <div class="picker-result" id="textResult" style="font-size:15px;">—</div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  // ---------- Utility ----------
+  const $ = id => document.getElementById(id);
+  const toast = msg => {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove("show"), 2200);
+  };
+  const store = {
+    get(k, fallback) { try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { toast("স্টোরেজ সমস্যা"); } }
+  };
+
+  // ---------- Theme ----------
+  const themeBtn = $("themeBtn");
+  if (localStorage.getItem("sh_theme") === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+    themeBtn.textContent = "☀️";
+  }
+  themeBtn.addEventListener("click", () => {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    if (isDark) {
+      document.documentElement.removeAttribute("data-theme");
+      localStorage.setItem("sh_theme", "light");
+      themeBtn.textContent = "🌙";
+    } else {
+      document.documentElement.setAttribute("data-theme", "dark");
+      localStorage.setItem("sh_theme", "dark");
+      themeBtn.textContent = "☀️";
+    }
+  });
+
+  // ---------- Tabs ----------
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".card").forEach(c => c.classList.add("hidden"));
+      btn.classList.add("active");
+      $("tab-" + btn.dataset.tab).classList.remove("hidden");
+    });
+  });
+
+  // ---------- Pomodoro ----------
+  let pomoMode = "focus"; // focus | break
+  let pomoSeconds = 25 * 60;
+  let pomoTimer = null;
+  let pomoRunning = false;
+  let sessionsToday = store.get("sh_sessions", 0);
+  let focusMinutes = store.get("sh_focusMin", 0);
+  const todayKey = new Date().toDateString();
+  if (store.get("sh_lastDay", "") !== todayKey) {
+    sessionsToday = 0; store.set("sh_sessions", 0); store.set("sh_lastDay", todayKey);
+  }
+  $("sessionsToday").textContent = sessionsToday;
+  $("focusMinutes").textContent = focusMinutes;
+
+  function fmt(sec) {
+    const m = Math.floor(sec / 60), s = sec % 60;
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+  function updatePomoUI() {
+    $("timerDisplay").textContent = fmt(pomoSeconds);
+    $("timerMode").textContent = pomoMode === "focus" ? "পড়ার সময়" : "বিশ্রামের সময়";
+  }
+  function startPomo() {
+    if (pomoRunning) return;
+    pomoRunning = true;
+    $("startBtn").textContent = "⏸ বিরতি";
+    pomoTimer = setInterval(() => {
+      pomoSeconds--;
+      updatePomoUI();
+      if (pomoSeconds <= 0) {
+        clearInterval(pomoTimer); pomoTimer = null; pomoRunning = false;
+        $("startBtn").textContent = "▶ শুরু";
+        if (pomoMode === "focus") {
+          sessionsToday++;
+          focusMinutes += 25;
+          store.set("sh_sessions", sessionsToday);
+          store.set("sh_focusMin", focusMinutes);
+          $("sessionsToday").textContent = sessionsToday;
+          $("focusMinutes").textContent = focusMinutes;
+          toast("🎉 পড়ার সেশন শেষ! ৫ মিনিট বিশ্রাম নাও।");
+          pomoMode = "break"; pomoSeconds = 5 * 60;
+        } else {
+          toast("বিশ্রাম শেষ! আবার পড়া শুরু করো।");
+          pomoMode = "focus"; pomoSeconds = 25 * 60;
+        }
+        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+        updatePomoUI();
+      }
+    }, 1000);
+  }
+  $("startBtn").addEventListener("click", () => {
+    if (pomoRunning) {
+      clearInterval(pomoTimer); pomoTimer = null; pomoRunning = false;
+      $("startBtn").textContent = "▶ শুরু";
+    } else startPomo();
+  });
+  $("resetBtn").addEventListener("click", () => {
+    clearInterval(pomoTimer); pomoTimer = null; pomoRunning = false;
+    $("startBtn").textContent = "▶ শুরু";
+    pomoMode = "focus"; pomoSeconds = 25 * 60; updatePomoUI();
+  });
+  $("skipBtn").addEventListener("click", () => {
+    clearInterval(pomoTimer); pomoTimer = null; pomoRunning = false;
+    $("startBtn").textContent = "▶ শুরু";
+    pomoMode = pomoMode === "focus" ? "break" : "focus";
+    pomoSeconds = pomoMode === "focus" ? 25 * 60 : 5 * 60;
+    updatePomoUI();
+  });
+  updatePomoUI();
+
+  // ---------- Notes ----------
+  let notes = store.get("sh_notes", []);
+  function renderNotes() {
+    const list = $("notesList");
+    if (!notes.length) {
+      list.innerHTML = `<div class="empty">এখনো কোনো নোট নেই। উপরে লিখে যোগ করো।</div>`;
+      return;
+    }
+    list.innerHTML = "";
+    notes.forEach((n, i) => {
+      const div = document.createElement("div");
+      div.className = "list-item";
+      div.innerHTML = `<div style="flex:1"><div class="text"></div><div class="meta">${new Date(n.time).toLocaleDateString("bn-BD")}</div></div>`;
+      div.querySelector(".text").textContent = n.text;
+      const del = document.createElement("button");
+      del.textContent = "🗑️";
+      del.onclick = () => { notes.splice(i, 1); store.set("sh_notes", notes); renderNotes(); };
+      div.appendChild(del);
+      list.appendChild(div);
+    });
+  }
+  $("addNoteBtn").addEventListener("click", () => {
+    const val = $("noteInput").value.trim();
+    if (!val) return toast("কিছু লিখতে হবে");
+    notes.unshift({ text: val, time: Date.now() });
+    store.set("sh_notes", notes);
+    $("noteInput").value = "";
+    renderNotes();
+  });
+  $("noteInput").addEventListener("keydown", e => { if (e.key === "Enter") $("addNoteBtn").click(); });
+  renderNotes();
+
+  // ---------- Routine ----------
+  const days = ["শনিবার", "রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার"];
+  let routine = store.get("sh_routine", {});
+  const container = $("routineContainer");
+  days.forEach(day => {
+    if (!routine[day]) routine[day] = "";
+    const wrap = document.createElement("div");
+    wrap.className = "routine-day";
+    wrap.innerHTML = `<h3>${day}</h3><div class="routine-row"><input class="input" data-day="${day}" placeholder="যেমন: গণিত ১০টা, ইংরেজি ১১টা..." value="${routine[day] || ""}"></div>`;
+    container.appendChild(wrap);
+  });
+  container.querySelectorAll("input").forEach(inp => {
+    inp.addEventListener("input", () => {
+      routine[inp.dataset.day] = inp.value;
+      store.set("sh_routine", routine);
+    });
+  });
+
+  // ---------- Converter ----------
+  const units = {
+    length: { m: "মিটার", km: "কিলোমিটার", ft: "ফুট", cm: "সেন্টিমিটার" },
+    weight: { g: "গ্রাম", kg: "কেজি", lb: "পাউন্ড" },
+    temp: { c: "°C", f: "°F", k: "K" },
+    time: { s: "সেকেন্ড", min: "মিনিট", h: "ঘণ্টা" }
+  };
+  const factors = {
+    length: { m: 1, km: 1000, ft: 0.3048, cm: 0.01 },
+    weight: { g: 1, kg: 1000, lb: 453.59237 },
+    time: { s: 1, min: 60, h: 3600 }
+  };
+  function fillUnits() {
+    const type = $("convType").value;
+    const keys = Object.keys(units[type]);
+    const from = $("convFrom"), to = $("convTo");
+    from.innerHTML = ""; to.innerHTML = "";
+    keys.forEach(k => {
+      from.innerHTML += `<option value="${k}">${units[type][k]}</option>`;
+      to.innerHTML += `<option value="${k}">${units[type][k]}</option>`;
+    });
+    to.selectedIndex = keys.length - 1;
+    $("convResult").textContent = "—";
+  }
+  function doConvert() {
+    const type = $("convType").value;
+    const val = parseFloat($("convValue").value);
+    if (isNaN(val)) { $("convResult").textContent = "—"; return; }
+    const from = $("convFrom").value, to = $("convTo").value;
+    let result;
+    if (type === "temp") {
+      let c;
+      if (from === "c") c = val;
+      else if (from === "f") c = (val - 32) * 5 / 9;
+      else c = val - 273.15;
+      if (to === "c") result = c;
+      else if (to === "f") result = c * 9 / 5 + 32;
+      else result = c + 273.15;
+    } else {
+      const base = val * factors[type][from];
+      result = base / factors[type][to];
+    }
+    $("convResult").textContent = result.toLocaleString("en-US", { maximumFractionDigits: 3 });
+  }
+  $("convType").addEventListener("change", fillUnits);
+  ["convFrom", "convTo", "convValue"].forEach(id => $(id).addEventListener("input", doConvert));
+  fillUnits();
+
+  // ---------- Random Picker ----------
+  $("pickBtn").addEventListener("click", () => {
+    const names = $("pickerInput").value.split(",").map(s => s.trim()).filter(Boolean);
+    if (!names.length) return toast("কিছু নাম লিখতে হবে");
+    const chosen = names[Math.floor(Math.random() * names.length)];
+    $("pickerResult").textContent = "🎯 " + chosen;
+  });
+
+  // ---------- Text Tools ----------
+  $("upperBtn").addEventListener("click", () => {
+    $("textArea").value = $("textArea").value.toUpperCase();
+    $("textResult").textContent = "বড় হাতের অক্ষরে রূপান্তরিত হয়েছে";
+  });
+  $("lowerBtn").addEventListener("click", () => {
+    $("textArea").value = $("textArea").value.toLowerCase();
+    $("textResult").textContent = "ছোট হাতের অক্ষরে রূপান্তরিত হয়েছে";
+  });
+  $("wordCountBtn").addEventListener("click", () => {
+    const txt = $("textArea").value.trim();
+    const words = txt ? txt.split(/\s+/).length : 0;
+    $("textResult").textContent = `📊 শব্দ: ${words} | অক্ষর: ${txt.length}`;
+  });
+  $("clearTextBtn").addEventListener("click", () => {
+    $("textArea").value = "";
+    $("textResult").textContent = "—";
+  });
+
+  // ---------- Service Worker ----------
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(console.warn);
+    });
+  }
+</script>
+</body>
+</html>
