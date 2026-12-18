@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#4f46e5">
-<meta name="description" content="SchoolHub — Daily study timer, notes, routine, unit converter and tools for students.">
+<meta name="description" content="SchoolHub — Daily study timer, notes, routine, unit converter, GPA calculator and tools for students.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
@@ -86,7 +86,7 @@
   .tabs::-webkit-scrollbar { display: none; }
   .tab-btn {
     border: none; background: transparent; color: var(--text2);
-    padding: 9px 14px; border-radius: 10px; font-weight: 700; font-size: 13px;
+    padding: 9px 13px; border-radius: 10px; font-weight: 700; font-size: 13px;
     font-family: inherit; cursor: pointer; white-space: nowrap;
   }
   .tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3); }
@@ -102,27 +102,55 @@
   .hidden { display: none !important; }
 
   /* Pomodoro */
-  .timer-wrap { text-align: center; padding: 10px 0 6px; }
+  .timer-wrap { text-align: center; padding: 8px 0 4px; }
   .timer-display {
-    font-size: 56px; font-weight: 800; letter-spacing: 2px;
+    font-size: 54px; font-weight: 800; letter-spacing: 2px;
     color: var(--primary); font-variant-numeric: tabular-nums;
   }
   .timer-mode { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text2); }
-  .timer-actions { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+  .timer-presets { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+  .preset-btn {
+    border: 1px solid var(--border); background: var(--solid); color: var(--text2);
+    padding: 5px 10px; border-radius: 9px; font-size: 11.5px; font-weight: 700; font-family: inherit; cursor: pointer;
+  }
+  .preset-btn.active { border-color: var(--primary); color: var(--primary); background: rgba(79, 70, 229, 0.08); }
+  .timer-actions { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
   .btn {
-    border: none; border-radius: 12px; padding: 12px 18px; font-size: 14px;
+    border: none; border-radius: 12px; padding: 11px 16px; font-size: 14px;
     font-weight: 700; font-family: inherit; cursor: pointer; transition: all 0.2s;
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   }
   .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary2)); color: #fff; box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3); }
   .btn-sec { background: var(--solid); color: var(--text); border: 1px solid var(--border); }
-  .btn-danger { background: rgba(220, 38, 38, 0.12); color: var(--danger); border: 1px solid var(--danger); }
-  .pomo-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
-  .stat-box { background: var(--subtle); border-radius: 14px; padding: 12px; text-align: center; }
-  .stat-box b { display: block; font-size: 20px; color: var(--primary); }
+  .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 10px; }
+
+  /* Goal & Streak */
+  .goal-wrap { margin-top: 14px; background: var(--subtle); border-radius: 14px; padding: 12px 14px; }
+  .goal-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: var(--text2); margin-bottom: 8px; gap: 8px; }
+  .goal-input { width: 64px; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--border); background: var(--solid); color: var(--text); font: inherit; text-align: center; }
+  .goal-bar { height: 9px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .goal-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--primary2)); transition: width 0.3s; }
+  .streak-banner {
+    margin-top: 12px; padding: 11px 14px; border-radius: 14px;
+    background: linear-gradient(135deg, rgba(79,70,229,0.12), rgba(124,58,237,0.08));
+    border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;
+  }
+  .streak-banner .streak-info { font-size: 13px; font-weight: 700; color: var(--text); }
+  .streak-banner .streak-count { font-size: 18px; font-weight: 800; color: var(--primary); }
+
+  .pomo-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .stat-box { background: var(--subtle); border-radius: 14px; padding: 11px; text-align: center; }
+  .stat-box b { display: block; font-size: 19px; color: var(--primary); }
   .stat-box span { font-size: 11px; color: var(--text2); }
 
-  /* Notes */
+  .chart-wrap { margin-top: 14px; }
+  .chart-title { font-size: 12px; font-weight: 700; color: var(--text2); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .chart-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; height: 84px; }
+  .chart-col { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+  .chart-bar { width: 100%; border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, var(--primary), var(--primary2)); min-height: 4px; transition: height 0.3s ease; }
+  .chart-day { font-size: 10px; color: var(--muted); font-weight: 600; }
+
+  /* Inputs & Notes */
   .input-row { display: flex; gap: 8px; margin-bottom: 10px; }
   .input {
     flex: 1; min-width: 0; padding: 11px 13px; border-radius: 12px;
@@ -130,36 +158,92 @@
     font: inherit; font-size: 14px; outline: none;
   }
   .input:focus { border-color: var(--primary); }
-  .list { display: flex; flex-direction: column; gap: 8px; }
+  .list { display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; }
   .list-item {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     background: var(--solid); border: 1px solid var(--border); border-radius: 12px;
-    padding: 11px 13px;
+    padding: 10px 12px;
   }
   .list-item .text { font-size: 14px; font-weight: 600; flex: 1; word-break: break-word; }
+  .list-item.done .text { text-decoration: line-through; color: var(--muted); }
   .list-item .meta { font-size: 11px; color: var(--muted); }
-  .list-item button {
-    border: none; background: transparent; color: var(--danger); font-size: 16px; cursor: pointer;
+  .list-item button { border: none; background: transparent; color: var(--danger); font-size: 16px; cursor: pointer; }
+  .check-btn {
+    width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid var(--border);
+    background: var(--solid); color: var(--success); font-weight: 800; font-size: 13px;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
+  .list-item.done .check-btn { border-color: var(--success); background: rgba(5, 150, 105, 0.12); }
   .empty { text-align: center; color: var(--muted); font-size: 13px; padding: 16px; background: var(--subtle); border-radius: 12px; }
 
-  /* Routine table */
+  /* Routine */
   .routine-day { margin-bottom: 10px; }
-  .routine-day h3 { font-size: 13px; color: var(--primary); margin-bottom: 6px; }
-  .routine-row { display: flex; gap: 8px; margin-bottom: 6px; }
+  .routine-day h3 { font-size: 13px; color: var(--primary); margin-bottom: 5px; }
+  .routine-row { display: flex; gap: 8px; margin-bottom: 5px; }
   .routine-row input { flex: 1; min-width: 0; }
 
   /* Converter */
   .conv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
   .conv-result { background: var(--subtle); border-radius: 12px; padding: 14px; font-size: 18px; font-weight: 800; text-align: center; color: var(--primary); }
 
-  /* Random Picker */
-  .picker-result { background: var(--subtle); border-radius: 12px; padding: 18px; text-align: center; font-size: 20px; font-weight: 800; color: var(--primary); margin-top: 12px; min-height: 60px; display: flex; align-items: center; justify-content: center; }
+  /* GPA Calculator */
+  .gpa-row { display: grid; grid-template-columns: 1fr 90px 80px 34px; gap: 6px; align-items: center; margin-bottom: 8px; }
+  .gpa-row .input { padding: 9px 10px; font-size: 13px; }
+  .gpa-row button { border: none; background: transparent; color: var(--danger); font-size: 16px; cursor: pointer; }
+  .gpa-total { margin-top: 12px; padding: 14px; border-radius: 14px; background: var(--subtle); text-align: center; }
+  .gpa-total b { font-size: 28px; color: var(--primary); display: block; }
+  .gpa-total span { font-size: 12px; color: var(--text2); }
 
-  /* Text tools */
+  /* Picker & Text */
+  .picker-result { background: var(--subtle); border-radius: 12px; padding: 16px; text-align: center; font-size: 20px; font-weight: 800; color: var(--primary); margin-top: 12px; min-height: 56px; display: flex; align-items: center; justify-content: center; }
   .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
   .tool-btn { background: var(--solid); border: 1px solid var(--border); border-radius: 12px; padding: 11px; font-weight: 600; font-size: 13px; font-family: inherit; color: var(--text); cursor: pointer; }
   .tool-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* Settings block */
+  .setting-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; color: var(--text);
+  }
+  .setting-row:last-child { border-bottom: none; }
+  .setting-row small { display: block; font-weight: 400; color: var(--text2); font-size: 11px; }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0; background: var(--border); border-radius: 99px;
+    cursor: pointer; transition: 0.2s;
+  }
+  .slider::before {
+    content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px;
+    background: #fff; border-radius: 50%; transition: 0.2s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Footer */
+  .footer-card {
+    margin-top: 6px; padding: 24px 16px 20px; border-radius: 20px;
+    background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow);
+    text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    position: relative; overflow: hidden;
+  }
+  .footer-card::before {
+    content: ""; position: absolute; top: 0; left: 15%; right: 15%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary), var(--primary2), transparent); opacity: 0.85;
+  }
+  .footer-title { font-size: 16px; font-weight: 800; color: var(--text); }
+  .footer-tagline { font-size: 12px; color: var(--text2); }
+  .dev-badge {
+    margin-top: 6px; display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 14px; border-radius: 999px; background: var(--solid);
+    border: 1px solid var(--border); box-shadow: var(--shadow);
+    font-size: 11.5px; font-weight: 800; letter-spacing: 1px; color: var(--text);
+  }
+  .dev-badge .grad-name {
+    background: linear-gradient(135deg, var(--primary), var(--primary2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .footer-copy { font-size: 11px; color: var(--muted); margin-top: 4px; }
 
   .toast {
     position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
@@ -172,6 +256,7 @@
   @media(max-width: 480px) {
     .timer-display { font-size: 46px; }
     .conv-row, .pomo-stats { grid-template-columns: 1fr; }
+    .gpa-row { grid-template-columns: 1fr 74px 68px 30px; }
   }
 </style>
 </head>
@@ -194,14 +279,25 @@
     <button class="tab-btn" data-tab="notes">📝 নোট</button>
     <button class="tab-btn" data-tab="routine">📅 রুটিন</button>
     <button class="tab-btn" data-tab="conv">🧮 কনভার্টার</button>
+    <button class="tab-btn" data-tab="gpa">🎯 GPA</button>
     <button class="tab-btn" data-tab="picker">🎲 পিকার</button>
     <button class="tab-btn" data-tab="text">📋 টেক্সট</button>
+    <button class="tab-btn" data-tab="settings">⚙️ সেটিংস</button>
   </nav>
 
   <!-- POMODORO -->
   <section class="card" id="tab-pomo">
     <h2>⏱️ পোমোডোরো টাইমার</h2>
-    <div class="sub">২৫ মিনিট পড়া, ৫ মিনিট বিশ্রাম। মনোযোগ বাড়ানোর সেরা উপায়।</div>
+    <div class="sub">মনোযোগ বাড়ানোর সেরা উপায়। নিচ থেকে সময় বেছে নাও।</div>
+
+    <div class="timer-presets" id="timerPresets">
+      <button class="preset-btn" data-focus="15" data-break="3">১৫/৩</button>
+      <button class="preset-btn active" data-focus="25" data-break="5">২৫/৫</button>
+      <button class="preset-btn" data-focus="30" data-break="5">৩০/৫</button>
+      <button class="preset-btn" data-focus="45" data-break="10">৪৫/১০</button>
+      <button class="preset-btn" id="customTimerBtn">কাস্টম</button>
+    </div>
+
     <div class="timer-wrap">
       <div class="timer-mode" id="timerMode">পড়ার সময়</div>
       <div class="timer-display" id="timerDisplay">25:00</div>
@@ -211,21 +307,47 @@
       <button class="btn btn-sec" id="resetBtn">↻ রিসেট</button>
       <button class="btn btn-sec" id="skipBtn">⏭ স্কিপ</button>
     </div>
+
+    <!-- Daily Goal -->
+    <div class="goal-wrap">
+      <div class="goal-head">
+        <span>🎯 আজকের পড়ার লক্ষ্য: <span id="goalLabel">60</span> মিনিট</span>
+        <label style="display:flex;align-items:center;gap:4px;">সেট করুন
+          <input class="goal-input" id="goalInput" type="number" min="5" max="600" value="60">
+        </label>
+      </div>
+      <div class="goal-bar"><div class="goal-fill" id="goalFill"></div></div>
+    </div>
+
+    <!-- Streak -->
+    <div class="streak-banner">
+      <div class="streak-info">🔥 টানা পড়ার স্ট্রিক</div>
+      <div class="streak-count"><span id="streakCount">0</span> দিন</div>
+    </div>
+
     <div class="pomo-stats">
       <div class="stat-box"><b id="sessionsToday">0</b><span>আজকের সেশন</span></div>
-      <div class="stat-box"><b id="focusMinutes">0</b><span>মোট পড়ার মিনিট</span></div>
+      <div class="stat-box"><b id="focusMinutes">0</b><span>আজকের পড়ার মিনিট</span></div>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart-title">📊 শেষ ৭ দিনের পড়ার মিনিট</div>
+      <div class="chart-bars" id="weeklyChart"></div>
     </div>
   </section>
 
-  <!-- NOTES / TODO -->
+  <!-- NOTES -->
   <section class="card hidden" id="tab-notes">
     <h2>📝 নোট ও হোমওয়ার্ক</h2>
-    <div class="sub">ক্লাসের নোট, অ্যাসাইনমেন্ট, পড়ার টার্গেট লিখে রাখো।</div>
+    <div class="sub">কাজ শেষ হলে ✓ চাপো। সব নোট ব্রাউজারে সেভ থাকবে।</div>
     <div class="input-row">
       <input class="input" id="noteInput" placeholder="নতুন কাজ বা নোট লিখো..." maxlength="200">
       <button class="btn btn-primary" id="addNoteBtn">যোগ</button>
     </div>
     <div class="list" id="notesList"></div>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+      <button class="btn btn-sec btn-sm" id="exportNotesBtn">📤 নোট ব্যাকআপ</button>
+    </div>
   </section>
 
   <!-- ROUTINE -->
@@ -255,6 +377,20 @@
     <div class="conv-result" id="convResult">—</div>
   </section>
 
+  <!-- GPA CALCULATOR -->
+  <section class="card hidden" id="tab-gpa">
+    <h2>🎯 GPA ও শতকরা ক্যালকেটর</h2>
+    <div class="sub">বিষয়ের নাম, নম্বর (১০০-এর মধ্যে) ও ক্রেডিট দাও। শতকরা ও GPA অটো হিসাব হবে।</div>
+    <div id="gpaRows"></div>
+    <div style="display:flex;gap:8px;margin-top:6px;">
+      <button class="btn btn-sec btn-sm" id="addGpaRowBtn">+ বিষয় যোগ</button>
+    </div>
+    <div class="gpa-total">
+      <b id="gpaResult">0.00</b>
+      <span id="gpaPercent">শতকরা: ০% | মোট নম্বর: ০</span>
+    </div>
+  </section>
+
   <!-- RANDOM PICKER -->
   <section class="card hidden" id="tab-picker">
     <h2>🎲 র‍্যান্ডম পিকার</h2>
@@ -279,43 +415,117 @@
     </div>
     <div class="picker-result" id="textResult" style="font-size:15px;">—</div>
   </section>
+
+  <!-- SETTINGS & BACKUP -->
+  <section class="card hidden" id="tab-settings">
+    <h2>⚙️ সেটিংস ও ব্যাকআপ</h2>
+    <div class="sub">অ্যাপের পছন্দমতো সেটিংস আর ডেটা ব্যাকআপ।</div>
+
+    <div class="setting-row">
+      <div>🌙 রাত ৭টার পর অটো ডার্ক মোড
+        <small>সন্ধ্যার পর অ্যাপ নিজে থেকেই ডার্ক হবে</small>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="autoDarkToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="setting-row">
+      <div>🔔 টাইমার শেষে নোটিফিকেশন
+        <small>ট্যাব অন্যত্র থাকলেও জানাবে</small>
+      </div>
+      <button class="btn btn-sec btn-sm" id="notifPermBtn">অনুমতি নাও</button>
+    </div>
+
+    <div class="setting-row">
+      <div>💾 সব ডেটা ব্যাকআপ
+        <small>নোট, রুটিন, স্ট্রিক, সেটিংস — সব এক ফাইলে</small>
+      </div>
+      <button class="btn btn-primary btn-sm" id="exportAllBtn">⬇ এক্সপোর্ট</button>
+    </div>
+
+    <div class="setting-row">
+      <div>♻️ ব্যাকআপ রিস্টোর
+        <small>আগের ব্যাকআপ ফাইল থেকে ফিরিয়ে আনো</small>
+      </div>
+      <button class="btn btn-sec btn-sm" id="importAllBtn">⬆ রিস্টোর</button>
+      <input type="file" id="importAllFile" accept="application/json,.json" hidden>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-card">
+    <div class="footer-title">🎓 SchoolHub</div>
+    <div class="footer-tagline">তোমার পড়াশোনার বিশ্বস্ত সঙ্গী</div>
+    <div class="dev-badge">✨ <span class="grad-name">DEVELOPED BY N4YEEM</span></div>
+    <div class="footer-copy">© 2026 N4YEEM. All Rights Reserved.</div>
+  </footer>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-  // ---------- Utility ----------
   const $ = id => document.getElementById(id);
   const toast = msg => {
     const t = $("toast");
     t.textContent = msg;
     t.classList.add("show");
     clearTimeout(t._timer);
-    t._timer = setTimeout(() => t.classList.remove("show"), 2200);
+    t._timer = setTimeout(() => t.classList.remove("show"), 2300);
   };
   const store = {
     get(k, fallback) { try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { toast("স্টোরেজ সমস্যা"); } }
   };
+  const todayStr = () => new Date().toISOString().slice(0, 10);
 
-  // ---------- Theme ----------
+  // ---------- Theme + Auto Dark ----------
   const themeBtn = $("themeBtn");
-  if (localStorage.getItem("sh_theme") === "dark") {
-    document.documentElement.setAttribute("data-theme", "dark");
-    themeBtn.textContent = "☀️";
+  const autoDarkToggle = $("autoDarkToggle");
+  let autoDark = localStorage.getItem("sh_autoDark") === "1";
+  autoDarkToggle.checked = autoDark;
+
+  function applyTheme(theme) {
+    if (theme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      themeBtn.textContent = "☀️";
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+      themeBtn.textContent = "🌙";
+    }
   }
+  function currentAutoTheme() {
+    if (!autoDark) return null;
+    const h = new Date().getHours();
+    return (h >= 19 || h < 6) ? "dark" : "light";
+  }
+  function initTheme() {
+    const auto = currentAutoTheme();
+    if (auto) { applyTheme(auto); return; }
+    applyTheme(localStorage.getItem("sh_theme") === "dark" ? "dark" : "light");
+  }
+  initTheme();
+
   themeBtn.addEventListener("click", () => {
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
     if (isDark) {
-      document.documentElement.removeAttribute("data-theme");
-      localStorage.setItem("sh_theme", "light");
-      themeBtn.textContent = "🌙";
+      applyTheme("light"); localStorage.setItem("sh_theme", "light");
     } else {
-      document.documentElement.setAttribute("data-theme", "dark");
-      localStorage.setItem("sh_theme", "dark");
-      themeBtn.textContent = "☀️";
+      applyTheme("dark"); localStorage.setItem("sh_theme", "dark");
     }
   });
+
+  autoDarkToggle.addEventListener("change", () => {
+    autoDark = autoDarkToggle.checked;
+    localStorage.setItem("sh_autoDark", autoDark ? "1" : "0");
+    if (!autoDark) initTheme();
+    else initTheme();
+    toast(autoDark ? "অটো ডার্ক মোড চালু হলো" : "অটো ডার্ক মোড বন্ধ হলো");
+  });
+
+  // Check auto theme every 10 minutes
+  setInterval(() => { if (autoDark) initTheme(); }, 600000);
 
   // ---------- Tabs ----------
   document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -327,19 +537,122 @@
     });
   });
 
-  // ---------- Pomodoro ----------
-  let pomoMode = "focus"; // focus | break
-  let pomoSeconds = 25 * 60;
+  // ---------- Notifications ----------
+  function askNotifPermission() {
+    if (!("Notification" in window)) return toast("এই ব্রাউজারে নোটিফিকেশন সাপোর্ট করে না");
+    if (Notification.permission === "granted") return toast("নোটিফিকেশন অনুমতি আগেই দেওয়া আছে ✅");
+    if (Notification.permission === "denied") return toast("নোটিফিকেশন ব্লকড — ব্রাউজার সেটিংস থেকে চালু করো");
+    Notification.requestPermission().then(p => {
+      if (p === "granted") { toast("নোটিফিকেশন চালু হলো ✅"); if (navigator.vibrate) navigator.vibrate(100); }
+      else toast("অনুমতি দেওয়া হয়নি");
+    });
+  }
+  $("notifPermBtn").addEventListener("click", askNotifPermission);
+
+  function notify(title, body) {
+    if ("Notification" in window && Notification.permission === "granted") {
+      try { new Notification(title, { body, icon: "./icons/icon-192.png" }); } catch {}
+    }
+  }
+
+  // ---------- Pomodoro + Goal + Streak ----------
+  let pomoMode = "focus";
+  let focusLen = 25, breakLen = 5;
+  let pomoSeconds = focusLen * 60;
   let pomoTimer = null;
   let pomoRunning = false;
+
+  let dailyHistory = store.get("sh_dailyHistory", {});
   let sessionsToday = store.get("sh_sessions", 0);
   let focusMinutes = store.get("sh_focusMin", 0);
   const todayKey = new Date().toDateString();
   if (store.get("sh_lastDay", "") !== todayKey) {
     sessionsToday = 0; store.set("sh_sessions", 0); store.set("sh_lastDay", todayKey);
   }
+  let dailyGoal = store.get("sh_dailyGoal", 60);
+  $("goalInput").value = dailyGoal;
+  $("goalLabel").textContent = dailyGoal;
+
   $("sessionsToday").textContent = sessionsToday;
   $("focusMinutes").textContent = focusMinutes;
+
+  function calcStreak() {
+    let streak = 0;
+    const d = new Date();
+    for (let i = 0; i < 366; i++) {
+      const key = d.toISOString().slice(0, 10);
+      if (dailyHistory[key] && dailyHistory[key].sessions > 0) {
+        streak++; d.setDate(d.getDate() - 1);
+      } else {
+        if (i === 0) { d.setDate(d.getDate() - 1); continue; }
+        break;
+      }
+    }
+    return streak;
+  }
+  function renderStreak() { $("streakCount").textContent = calcStreak(); }
+  renderStreak();
+
+  function renderGoal() {
+    const todayMin = focusMinutes;
+    const pct = Math.min(100, Math.round((todayMin / dailyGoal) * 100));
+    $("goalFill").style.width = pct + "%";
+    $("goalLabel").textContent = dailyGoal;
+  }
+  renderGoal();
+
+  $("goalInput").addEventListener("change", () => {
+    let v = parseInt($("goalInput").value, 10);
+    if (isNaN(v) || v < 5) v = 5;
+    if (v > 600) v = 600;
+    dailyGoal = v;
+    store.set("sh_dailyGoal", dailyGoal);
+    $("goalInput").value = v;
+    renderGoal();
+  });
+
+  function renderWeeklyChart() {
+    const wrap = $("weeklyChart");
+    wrap.innerHTML = "";
+    const labels = ["রবি", "সোম", "মঙ্গল", "বুধ", "বৃহঃ", "শুক্র", "শনি"];
+    const daysData = [];
+    const d = new Date();
+    d.setDate(d.getDate() - 6);
+    for (let i = 0; i < 7; i++) {
+      const key = d.toISOString().slice(0, 10);
+      const mins = (dailyHistory[key] && dailyHistory[key].minutes) || 0;
+      daysData.push({ label: labels[d.getDay()], mins });
+      d.setDate(d.getDate() + 1);
+    }
+    const max = Math.max(25, ...daysData.map(x => x.mins));
+    daysData.forEach(x => {
+      const col = document.createElement("div");
+      col.className = "chart-col";
+      const bar = document.createElement("div");
+      bar.className = "chart-bar";
+      bar.style.height = Math.max(5, Math.round((x.mins / max) * 100)) + "%";
+      bar.title = x.mins + " মিনিট";
+      const day = document.createElement("div");
+      day.className = "chart-day";
+      day.textContent = x.label;
+      col.appendChild(bar);
+      col.appendChild(day);
+      wrap.appendChild(col);
+    });
+  }
+  renderWeeklyChart();
+
+  function addSessionMinutes(mins) {
+    const key = todayStr();
+    if (!dailyHistory[key]) dailyHistory[key] = { minutes: 0, sessions: 0 };
+    dailyHistory[key].minutes += mins;
+    dailyHistory[key].sessions += 1;
+    const keys = Object.keys(dailyHistory).sort();
+    while (keys.length > 90) delete dailyHistory[keys.shift()];
+    store.set("sh_dailyHistory", dailyHistory);
+    renderWeeklyChart();
+    renderStreak();
+  }
 
   function fmt(sec) {
     const m = Math.floor(sec / 60), s = sec % 60;
@@ -349,6 +662,7 @@
     $("timerDisplay").textContent = fmt(pomoSeconds);
     $("timerMode").textContent = pomoMode === "focus" ? "পড়ার সময়" : "বিশ্রামের সময়";
   }
+
   function startPomo() {
     if (pomoRunning) return;
     pomoRunning = true;
@@ -361,22 +675,33 @@
         $("startBtn").textContent = "▶ শুরু";
         if (pomoMode === "focus") {
           sessionsToday++;
-          focusMinutes += 25;
+          focusMinutes += focusLen;
           store.set("sh_sessions", sessionsToday);
           store.set("sh_focusMin", focusMinutes);
           $("sessionsToday").textContent = sessionsToday;
           $("focusMinutes").textContent = focusMinutes;
-          toast("🎉 পড়ার সেশন শেষ! ৫ মিনিট বিশ্রাম নাও।");
-          pomoMode = "break"; pomoSeconds = 5 * 60;
+          addSessionMinutes(focusLen);
+          renderGoal();
+          toast("🎉 পড়ার সেশন শেষ! " + breakLen + " মিনিট বিশ্রাম নাও।");
+          notify("পড়ার সেশন শেষ! 🎉", focusLen + " মিনিট সম্পন্ন হয়েছে। এখন " + breakLen + " মিনিট বিশ্রাম নাও।");
+          if (focusMinutes >= dailyGoal && focusMinutes - focusLen < dailyGoal) {
+            setTimeout(() => {
+              toast("🏆 আজকের পড়ার লক্ষ্য পূরণ হয়েছে!");
+              notify("🏆 দৈনিক লক্ষ্য পূরণ!", "আজ তুমি " + dailyGoal + " মিনিট পড়েছ। দারুণ!");
+            }, 1800);
+          }
+          pomoMode = "break"; pomoSeconds = breakLen * 60;
         } else {
           toast("বিশ্রাম শেষ! আবার পড়া শুরু করো।");
-          pomoMode = "focus"; pomoSeconds = 25 * 60;
+          notify("বিশ্রাম শেষ ⏰", "এবার আবার পড়ায় মন দাও!");
+          pomoMode = "focus"; pomoSeconds = focusLen * 60;
         }
         if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
         updatePomoUI();
       }
     }, 1000);
   }
+
   $("startBtn").addEventListener("click", () => {
     if (pomoRunning) {
       clearInterval(pomoTimer); pomoTimer = null; pomoRunning = false;
@@ -386,19 +711,52 @@
   $("resetBtn").addEventListener("click", () => {
     clearInterval(pomoTimer); pomoTimer = null; pomoRunning = false;
     $("startBtn").textContent = "▶ শুরু";
-    pomoMode = "focus"; pomoSeconds = 25 * 60; updatePomoUI();
+    pomoMode = "focus"; pomoSeconds = focusLen * 60; updatePomoUI();
   });
   $("skipBtn").addEventListener("click", () => {
     clearInterval(pomoTimer); pomoTimer = null; pomoRunning = false;
     $("startBtn").textContent = "▶ শুরু";
     pomoMode = pomoMode === "focus" ? "break" : "focus";
-    pomoSeconds = pomoMode === "focus" ? 25 * 60 : 5 * 60;
+    pomoSeconds = pomoMode === "focus" ? focusLen * 60 : breakLen * 60;
     updatePomoUI();
   });
+
+  // Timer presets
+  $("timerPresets").addEventListener("click", (e) => {
+    const btn = e.target.closest(".preset-btn");
+    if (!btn || btn.id === "customTimerBtn") return;
+    document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    focusLen = parseInt(btn.dataset.focus, 10);
+    breakLen = parseInt(btn.dataset.break, 10);
+    clearInterval(pomoTimer); pomoTimer = null; pomoRunning = false;
+    $("startBtn").textContent = "▶ শুরু";
+    pomoMode = "focus"; pomoSeconds = focusLen * 60;
+    updatePomoUI();
+    toast("টাইমার সেট: " + focusLen + "/" + breakLen + " মিনিট");
+  });
+
+  $("customTimerBtn").addEventListener("click", () => {
+    const f = prompt("পড়ার সময় (মিনিট):", focusLen);
+    if (f === null) return;
+    const b = prompt("বিশ্রামের সময় (মিনিট):", breakLen);
+    if (b === null) return;
+    const fN = Math.max(1, Math.min(180, parseInt(f, 10) || 25));
+    const bN = Math.max(1, Math.min(60, parseInt(b, 10) || 5));
+    focusLen = fN; breakLen = bN;
+    document.querySelectorAll(".preset-btn").forEach(x => x.classList.remove("active"));
+    $("customTimerBtn").classList.add("active");
+    clearInterval(pomoTimer); pomoTimer = null; pomoRunning = false;
+    $("startBtn").textContent = "▶ শুরু";
+    pomoMode = "focus"; pomoSeconds = focusLen * 60;
+    updatePomoUI();
+    toast("কাস্টম টাইমার: " + focusLen + "/" + breakLen + " মিনিট");
+  });
+
   updatePomoUI();
 
-  // ---------- Notes ----------
-  let notes = store.get("sh_notes", []);
+  // ---------- Notes (with Done) ----------
+  let notes = store.get("sh_notes", []).map(n => ({ text: n.text, time: n.time, done: !!n.done }));
   function renderNotes() {
     const list = $("notesList");
     if (!notes.length) {
@@ -408,12 +766,31 @@
     list.innerHTML = "";
     notes.forEach((n, i) => {
       const div = document.createElement("div");
-      div.className = "list-item";
-      div.innerHTML = `<div style="flex:1"><div class="text"></div><div class="meta">${new Date(n.time).toLocaleDateString("bn-BD")}</div></div>`;
-      div.querySelector(".text").textContent = n.text;
+      div.className = "list-item" + (n.done ? " done" : "");
+      const check = document.createElement("button");
+      check.className = "check-btn";
+      check.textContent = n.done ? "✓" : "";
+      check.title = "সম্পন্ন চিহ্নিত করো";
+      check.onclick = () => {
+        notes[i].done = !notes[i].done;
+        store.set("sh_notes", notes);
+        renderNotes();
+      };
+      const content = document.createElement("div");
+      content.style.flex = "1";
+      const txt = document.createElement("div");
+      txt.className = "text";
+      txt.textContent = n.text;
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = new Date(n.time).toLocaleDateString("bn-BD");
+      content.appendChild(txt);
+      content.appendChild(meta);
       const del = document.createElement("button");
       del.textContent = "🗑️";
       del.onclick = () => { notes.splice(i, 1); store.set("sh_notes", notes); renderNotes(); };
+      div.appendChild(check);
+      div.appendChild(content);
       div.appendChild(del);
       list.appendChild(div);
     });
@@ -421,13 +798,23 @@
   $("addNoteBtn").addEventListener("click", () => {
     const val = $("noteInput").value.trim();
     if (!val) return toast("কিছু লিখতে হবে");
-    notes.unshift({ text: val, time: Date.now() });
+    notes.unshift({ text: val, time: Date.now(), done: false });
     store.set("sh_notes", notes);
     $("noteInput").value = "";
     renderNotes();
   });
   $("noteInput").addEventListener("keydown", e => { if (e.key === "Enter") $("addNoteBtn").click(); });
   renderNotes();
+
+  $("exportNotesBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify({ app: "SchoolHub", type: "notes", notes }, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "schoolhub-notes.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast("নোট ব্যাকআপ ডাউনলোড হয়েছে");
+  });
 
   // ---------- Routine ----------
   const days = ["শনিবার", "রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার"];
@@ -495,6 +882,70 @@
   ["convFrom", "convTo", "convValue"].forEach(id => $(id).addEventListener("input", doConvert));
   fillUnits();
 
+  // ---------- GPA Calculator ----------
+  const gradePoints = [
+    { min: 80, gp: 5.00 }, { min: 70, gp: 4.00 }, { min: 60, gp: 3.50 },
+    { min: 50, gp: 3.00 }, { min: 40, gp: 2.00 }, { min: 33, gp: 1.00 },
+    { min: 0, gp: 0.00 }
+  ];
+  function markToGP(m) {
+    for (const g of gradePoints) if (m >= g.min) return g.gp;
+    return 0;
+  }
+  let gpaRows = store.get("sh_gpaRows", [
+    { name: "বাংলা", mark: 80, credit: 1 },
+    { name: "ইংরেজি", mark: 75, credit: 1 },
+    { name: "গণিত", mark: 85, credit: 1 }
+  ]);
+  const gpaContainer = $("gpaRows");
+
+  function renderGpa() {
+    gpaContainer.innerHTML = "";
+    gpaRows.forEach((r, i) => {
+      const row = document.createElement("div");
+      row.className = "gpa-row";
+      row.innerHTML = `
+        <input class="input gpa-name" placeholder="বিষয়ের নাম" value="${r.name}">
+        <input class="input gpa-mark" type="number" min="0" max="100" placeholder="নম্বর" value="${r.mark}">
+        <input class="input gpa-credit" type="number" min="0.5" step="0.5" placeholder="ক্রেডিট" value="${r.credit}">
+        <button title="মুছে ফেলো">🗑️</button>
+      `;
+      row.querySelector(".gpa-name").addEventListener("input", e => { gpaRows[i].name = e.target.value; saveGpa(); });
+      row.querySelector(".gpa-mark").addEventListener("input", e => { gpaRows[i].mark = parseFloat(e.target.value) || 0; saveGpa(); });
+      row.querySelector(".gpa-credit").addEventListener("input", e => { gpaRows[i].credit = parseFloat(e.target.value) || 1; saveGpa(); });
+      row.querySelector("button").onclick = () => {
+        gpaRows.splice(i, 1);
+        if (!gpaRows.length) gpaRows.push({ name: "", mark: 0, credit: 1 });
+        saveGpa(); renderGpa();
+      };
+      gpaContainer.appendChild(row);
+    });
+    recalcGpa();
+  }
+  function saveGpa() {
+    store.set("sh_gpaRows", gpaRows);
+    recalcGpa();
+  }
+  function recalcGpa() {
+    let totalGP = 0, totalCredit = 0, totalMark = 0;
+    gpaRows.forEach(r => {
+      const m = Math.max(0, Math.min(100, Number(r.mark) || 0));
+      const c = Math.max(0.5, Number(r.credit) || 1);
+      totalGP += markToGP(m) * c;
+      totalCredit += c;
+      totalMark += m;
+    });
+    const gpa = totalCredit ? (totalGP / totalCredit) : 0;
+    const percent = gpaRows.length ? (totalMark / gpaRows.length) : 0;
+    $("gpaResult").textContent = gpa.toFixed(2);
+    $("gpaPercent").textContent = `শতকরা: ${percent.toFixed(1)}% | মোট নম্বর: ${totalMark.toFixed(0)}`;
+  }
+  $("addGpaRowBtn").addEventListener("click", () => {
+    gpaRows.push({ name: "", mark: 0, credit: 1 });
+    saveGpa(); renderGpa();
+  });
+  renderGpa();
+
   // ---------- Random Picker ----------
   $("pickBtn").addEventListener("click", () => {
     const names = $("pickerInput").value.split(",").map(s => s.trim()).filter(Boolean);
@@ -520,6 +971,56 @@
   $("clearTextBtn").addEventListener("click", () => {
     $("textArea").value = "";
     $("textResult").textContent = "—";
+  });
+
+  // ---------- Full Backup / Restore ----------
+  $("exportAllBtn").addEventListener("click", () => {
+    const data = {
+      app: "SchoolHub",
+      version: 2,
+      exportedAt: new Date().toISOString(),
+      notes: store.get("sh_notes", []),
+      routine: store.get("sh_routine", {}),
+      dailyHistory: store.get("sh_dailyHistory", {}),
+      sessions: store.get("sh_sessions", 0),
+      focusMin: store.get("sh_focusMin", 0),
+      dailyGoal: store.get("sh_dailyGoal", 60),
+      gpaRows: store.get("sh_gpaRows", []),
+      theme: localStorage.getItem("sh_theme") || "light",
+      autoDark: localStorage.getItem("sh_autoDark") || "0"
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "schoolhub-backup.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast("সব ডেটা ব্যাকআপ ডাউনলোড হয়েছে");
+  });
+
+  $("importAllBtn").addEventListener("click", () => $("importAllFile").click());
+  $("importAllFile").addEventListener("change", async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (!data || data.app !== "SchoolHub") throw new Error("Invalid backup");
+      if (Array.isArray(data.notes)) { notes = data.notes; store.set("sh_notes", notes); renderNotes(); }
+      if (data.routine) { routine = data.routine; store.set("sh_routine", routine); }
+      if (data.dailyHistory) { dailyHistory = data.dailyHistory; store.set("sh_dailyHistory", dailyHistory); renderWeeklyChart(); renderStreak(); }
+      if (typeof data.sessions === "number") { sessionsToday = data.sessions; store.set("sh_sessions", sessionsToday); $("sessionsToday").textContent = sessionsToday; }
+      if (typeof data.focusMin === "number") { focusMinutes = data.focusMin; store.set("sh_focusMin", focusMinutes); $("focusMinutes").textContent = focusMinutes; renderGoal(); }
+      if (typeof data.dailyGoal === "number") { dailyGoal = data.dailyGoal; store.set("sh_dailyGoal", dailyGoal); $("goalInput").value = dailyGoal; renderGoal(); }
+      if (Array.isArray(data.gpaRows)) { gpaRows = data.gpaRows; store.set("sh_gpaRows", gpaRows); renderGpa(); }
+      if (data.theme) { localStorage.setItem("sh_theme", data.theme); }
+      if (data.autoDark !== undefined) { autoDark = data.autoDark === "1"; localStorage.setItem("sh_autoDark", data.autoDark); autoDarkToggle.checked = autoDark; }
+      initTheme();
+      toast("ব্যাকআপ সফলভাবে রিস্টোর হয়েছে ✅");
+    } catch {
+      toast("ব্যাকআপ ফাইলটি সঠিক নয়");
+    } finally {
+      e.target.value = "";
+    }
   });
 
   // ---------- Service Worker ----------
